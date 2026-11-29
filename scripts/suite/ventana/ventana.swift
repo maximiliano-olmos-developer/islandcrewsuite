@@ -20,6 +20,37 @@ if args.first == "--url" && args.count >= 2 {
 }
 ProcessInfo.processInfo.processName = titulo
 
+// La barra de menús de macOS muestra el nombre del paquete .app, no el del ejecutable suelto («ventana-mac»).
+// Si se arranca suelto, se crea (una vez) un paquete mínimo con el nombre del programa y su icono, y se relanza desde él.
+func relanzarDentroDePaquete() {
+    guard Bundle.main.bundleIdentifier == nil, ProcessInfo.processInfo.environment["IC_EN_PAQUETE"] == nil else { return }
+    let fm = FileManager.default
+    let nombre = titulo.replacingOccurrences(of: "/", with: "-")
+    let base = fm.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support/IslandCrewSuite/ventanas/\(nombre).app/Contents")
+    let exe = base.appendingPathComponent("MacOS/ventana")
+    let yo = URL(fileURLWithPath: CommandLine.arguments[0]).resolvingSymlinksInPath()
+    do {
+        try fm.createDirectory(at: exe.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try fm.createDirectory(at: base.appendingPathComponent("Resources"), withIntermediateDirectories: true)
+        let tam = { (u: URL) in (try? fm.attributesOfItem(atPath: u.path)[.size] as? Int) ?? -1 }
+        if tam(exe) != tam(yo) { try? fm.removeItem(at: exe); try fm.copyItem(at: yo, to: exe) }
+        var plist: [String: Any] = ["CFBundleName": titulo, "CFBundleDisplayName": titulo, "CFBundleExecutable": "ventana",
+                                    "CFBundleIdentifier": "es.islandcrew.ventana." + nombre.lowercased().filter { $0.isLetter || $0.isNumber },
+                                    "CFBundlePackageType": "APPL", "NSHighResolutionCapable": true]
+        if !icono.isEmpty, fm.fileExists(atPath: icono) {
+            let dst = base.appendingPathComponent("Resources/icono.icns")
+            try? fm.removeItem(at: dst); try? fm.copyItem(atPath: icono, toPath: dst.path); plist["CFBundleIconFile"] = "icono"
+        }
+        let datos = try PropertyListSerialization.data(fromPropertyList: plist, format: .xml, options: 0)
+        try datos.write(to: base.appendingPathComponent("Info.plist"))
+    } catch { return }   // si algo falla, la ventana funciona igual con el nombre del ejecutable
+    setenv("IC_EN_PAQUETE", "1", 1)
+    let argv = [exe.path] + args
+    var cargs = argv.map { strdup($0) }; cargs.append(nil)
+    execv(exe.path, &cargs)
+}
+relanzarDentroDePaquete()
+
 final class Delegado: NSObject, NSApplicationDelegate, NSWindowDelegate, WKUIDelegate, WKNavigationDelegate {
     var ventana: NSWindow!
     var web: WKWebView!
