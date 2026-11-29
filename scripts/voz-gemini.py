@@ -29,9 +29,22 @@ def clave():
     return k
 
 
-def direccion(acento, rap=True):
-    a = ACENTO_DIR.get(acento or "", "con acento neutro")
-    return f"{'rapeando' if rap else 'recitando con ritmo'} {a}, flow rítmico, rápido y marcado, con actitud, sin pausas largas"
+LENGUA = {"es": "Spanish", "en": "English", "de": "German", "it": "Italian", "pt": "Portuguese", "fr": "French", "pl": "Polish", "ru": "Russian", "zh": "Mandarin Chinese"}
+ACENTO_TTS = {"Argentine Rioplatense": "a strong Buenos Aires porteño (Rioplatense) accent: 'sh' sound for ll and y, aspirated s", "Spanish from Spain": "a Castilian accent from Spain",
+              "Canarian Spanish": "a Canary Islands accent (seseo, island intonation)", "Mexican": "a Mexican accent", "Colombian": "a Colombian accent", "Chilean": "a Chilean accent", "Caribbean": "a Caribbean Spanish accent",
+              "German": "a native German accent from Germany", "British": "a native British English accent", "American": "a native American English accent", "Italian": "a native Italian accent from Italy",
+              "French": "a native French accent from France", "Brazilian Portuguese": "a native Brazilian Portuguese accent", "European Portuguese from Portugal": "a native European Portuguese accent from Portugal"}
+ACENTO_LENGUA = {"German": "de", "British": "en", "American": "en", "Italian": "it", "French": "fr", "Brazilian Portuguese": "pt", "European Portuguese from Portugal": "pt"}
+
+
+def direccion(acento, rap=True, idioma=None):
+    """Indicación de interpretación EN INGLÉS (Gemini la sigue mejor) y atada al idioma de la letra: nunca cambia de idioma."""
+    idioma = idioma or ACENTO_LENGUA.get(acento or "", "es"); L = LENGUA.get(idioma, idioma)
+    acc = ACENTO_TTS.get(acento or "")
+    if acc and ACENTO_LENGUA.get(acento or "", "es") != idioma: acc = ""      # un acento de otra lengua confundiría la voz
+    modo = "Rap this text like a professional rapper" if rap else "Recite this text rhythmically like spoken word over a beat"
+    return (f"{modo}, performing it ONLY in {L} with native {L} pronunciation" + (f" and {acc}" if acc else "")
+            + f". Read every word exactly as written, never translate, never switch to another language, never read these instructions aloud. Tight rhythmic flow, confident attitude, no long pauses.")
 
 
 def tts(texto, voz="Puck", dir_="", log=None):
@@ -90,11 +103,11 @@ def trozos(letra):
     return out
 
 
-def preparar(letra, voz, acento, bpm, carpeta, log=None, rap=True, tope=270, intro_bars=2, outro_bars=2):
+def preparar(letra, voz, acento, bpm, carpeta, log=None, rap=True, tope=270, intro_bars=2, outro_bars=2, idioma=None):
     """Graba la voz con Gemini por estrofas y calcula duración y BPM de la base. Devuelve el plan."""
     os.makedirs(carpeta, exist_ok=True); tz = trozos(letra)
     if not tz: raise RuntimeError("No hay letra que grabar.")
-    dir_ = direccion(acento, rap); cache = {}; piezas = []
+    dir_ = direccion(acento, rap, idioma); cache = {}; piezas = []
     for n, (et, tx) in enumerate(tz):
         clave_t = re.sub(r"\W+", " ", tx.lower()).strip()
         if clave_t not in cache:
@@ -139,19 +152,35 @@ def pulso(base_wav, bpm_pedido, py):
         return float(bpm_pedido), 0.0
 
 
+def base_sin_voces(base_wav, carpeta, py, log=None):
+    """El motor de música a veces cuela voces (en inglés o español) aunque se le pida instrumental: Demucs las quita y deja SOLO la música."""
+    tmp = os.path.join(carpeta, "demucs-base"); shutil.rmtree(tmp, ignore_errors=True)
+    try:
+        if log: log("Limpiando la base: quito cualquier voz que el motor haya colado (1-2 minutos)…")
+        subprocess.run([py, "-m", "demucs", "--two-stems=vocals", "-o", tmp, "-n", "htdemucs", base_wav], capture_output=True, text=True, timeout=1500,
+                       env={**os.environ, "OMP_NUM_THREADS": "4", "KMP_DUPLICATE_LIB_OK": "TRUE", "PYTORCH_ENABLE_MPS_FALLBACK": "1"})
+        for raiz, _, fs in os.walk(tmp):
+            if "no_vocals.wav" in fs:
+                limpio = os.path.join(carpeta, "base-limpia.wav"); shutil.copy(os.path.join(raiz, "no_vocals.wav"), limpio); shutil.rmtree(tmp, ignore_errors=True); return limpio
+    except Exception: pass
+    shutil.rmtree(tmp, ignore_errors=True); return base_wav
+
+
 def mezclar(plan, base_wav, salida_wav, py, log=None):
-    """Coloca cada estrofa en compases enteros sobre la base y mezcla con compresión lateral."""
+    """Coloca TODAS las estrofas en compases enteros sobre la base (sin voces coladas) y mezcla con compresión lateral."""
+    base_wav = base_sin_voces(base_wav, plan["carpeta"], py, log)
     dur_base = duracion(base_wav)
     bpm, primer = pulso(base_wav, plan["bpm"], py); bar = 240.0 / bpm
     t = primer + plan["intro"] * bar; carpeta = plan["carpeta"]; entradas = []; colocadas = 0
+    barras_l = [max(1, round(p["dur"] / bar)) for p in plan["piezas"]]
+    hueco = max(1.0, dur_base - 1.0 - t); total = sum(barras_l) * bar
+    esc = min(1.0, hueco / total) if total else 1.0     # si no cabe, se aprietan todas un poco en vez de cortar la canción
     for i, p in enumerate(plan["piezas"]):
-        barras = max(1, round(p["dur"] / bar)); L = barras * bar * 0.96
-        if t + L > dur_base - 0.3:   # sin hueco: aprieta o descarta
-            L = max(1.0, dur_base - 0.6 - t)
-            if L < p["dur"] / 1.4: break
-        f = min(1.4, max(0.7, p["dur"] / L)); out = os.path.join(carpeta, f"s{i}.wav")
+        slot = barras_l[i] * bar * esc; L = slot * 0.96
+        if t + 0.5 > dur_base: break
+        f = min(1.45, max(0.7, p["dur"] / L)); out = os.path.join(carpeta, f"s{i}.wav")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", p["wav"], "-filter:a", f"atempo={f:.4f}", out], check=True)
-        entradas.append((out, t)); t += barras * bar; colocadas += 1
+        entradas.append((out, t)); t += slot; colocadas += 1
     if not entradas: raise RuntimeError("No pude colocar la voz sobre la base.")
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", base_wav]; fc = []
     for i, (f, ts) in enumerate(entradas):

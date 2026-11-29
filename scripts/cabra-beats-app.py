@@ -171,12 +171,35 @@ def registrar_letra(titulo, letra):
         d.append({"titulo": titulo, "h": h, "fecha": time.strftime("%Y-%m-%d %H:%M")}); json.dump(d, open(LETRAS_F, "w", encoding="utf8"))
     except BaseException: pass
 ANGULOS = ["empieza en mitad de una escena concreta", "cuenta una anécdota con nombre propio y un detalle único", "usa una metáfora inesperada del mar, la montaña o la cocina", "alterna recuerdo y presente", "dirígete a la persona en segunda persona con humor", "usa un objeto cotidiano como símbolo central", "empieza con una pregunta y respóndela en el estribillo", "cuéntala como una carta"]
+STOP = {"es": "el la los las que de y en un una por con para mi tu es no se lo me te del al como pero más cuando", "en": "the and you my your is are to of in it on that with for me be was this all", "de": "der die das und ich du nicht ist ein eine mit auf mich dich wir zu im den dem es sie wie",
+        "it": "il la che di e un una non per con mi ti sei sono del della nel come ma più io tu", "pt": "o a os as que de e em um uma não com para meu teu é se do da no na como mas", "fr": "le la les et je tu ne pas est un une des du que qui dans pour avec mon ton sur"}
+def idioma_dominante(letra, minimo=20):
+    w = re.findall(r"[a-záéíóúàèìòùâêôãõçäöüßñ]+", re.sub(r"\[[^\]]*\]", " ", str(letra or "").lower()))
+    if len(w) < minimo: return None, 1.0
+    cuenta = {k: sum(1 for x in w if x in set(v.split())) for k, v in STOP.items()}
+    k = max(cuenta, key=cuenta.get); seg = sorted(cuenta.values())[-2]
+    return k, (cuenta[k] / (cuenta[k] + seg)) if cuenta[k] else 0.0
+def letra_en_idioma(l, idioma):
+    """True si la letra está en el idioma pedido (sin estrofas en otro idioma)."""
+    if idioma not in STOP: return True
+    k, prop = idioma_dominante(l)
+    if k is None: return True
+    if k != idioma: return False
+    for bloque in re.split(r"\n\s*\[", str(l)):   # cada estrofa también en ese idioma
+        kb, pb = idioma_dominante(bloque, 8)
+        if kb and kb != idioma and pb > 0.62: return False
+    return True
 def letra_unica(titulo, estilo, idioma, tema, dur, upd_=None, ctx=None):
     """Nunca devuelve una letra igual o parecida a una ya creada: reintenta con otro ángulo hasta 6 veces."""
-    previas = [t for t, _ in letras_previas() if t][-10:]
+    previas = [t for t, _ in letras_previas() if t][-10:]; otra_lengua = ""
     for i in range(6):
         extra = f" Enfoque obligatorio: {random.choice(ANGULOS)}. La letra debe ser completamente nueva y distinta a estas ya existentes: {', '.join(previas)}." if i or previas else ""
-        l = ia_letra(titulo, estilo, idioma, (tema or "") + extra, dur, ctx)
+        if i and not otra_lengua: pass
+        l = ia_letra(titulo, estilo, idioma, (tema or "") + extra + otra_lengua, dur, ctx)
+        if not letra_en_idioma(l, idioma):
+            otra_lengua = f" OBLIGATORIO: la letra ENTERA (todas las estrofas, estribillo y puente) en {IDIOMAS.get(idioma, idioma)}, ni una sola línea en otro idioma."
+            if upd_: upd_(i)
+            continue
         if not letra_repetida(l): return l
         if upd_: upd_(i)
     raise RuntimeError("La IA me ha devuelto letras muy parecidas a otras que ya existen y por seguridad no las uso (YouTube no admite contenido repetido). Pulsa Crear otra vez o cambia el tema.")
@@ -267,6 +290,13 @@ def texto_modo(p):
     if not m: return None, None
     raiz = (p.get("tono") or "").split(" ")[0]
     return (f"{raiz + ' ' if raiz else ''}{m[0]}", (f"{raiz} {m[1]}" if raiz else None))
+def canta_en(idioma, acc):
+    L = IDIOMA_EN.get(idioma, idioma)
+    return (f"lead vocals sung entirely in {L} from start to finish, every line in {L} with native {L} pronunciation, no other language, no English ad-libs" if idioma != "en" else "lead vocals sung entirely in English with native pronunciation") + (f", {acc}" if acc else "")
+def dur_para_letra(letra, dur, rap=False):
+    """Segundos que necesita la letra para cantarse entera sin que el motor rellene con frases inventadas en otro idioma."""
+    lin = [x for x in str(letra or "").splitlines() if x.strip() and not x.strip().startswith("[")]
+    return int(min(240, max(dur, 14 + len(lin) * (2.6 if rap else 3.6))))
 def construir_caption(ids, pre, bpm, ex, inst, idioma, p):
     """Prompt para el motor de música: en inglés, con el género mandando, voz y acento concretos y calidad de estudio."""
     t0 = tags_base(ids[0], str(ids[0]).lower()); gen = t0.split(",")[0].strip(); rap = es_rap(ids); P = []
@@ -275,7 +305,7 @@ def construir_caption(ids, pre, bpm, ex, inst, idioma, p):
     if not inst:
         P.append(voz_caption(ids, p, rap))
         acc = ACENTO_EN.get(p.get("acento") or "")
-        P.append(f"lead vocals sung in {IDIOMA_EN.get(idioma, idioma)}" + (f" with {acc}" if acc else ""))
+        P.append(canta_en(idioma, acc))
     else: P.append("instrumental, no vocals")
     P.append(", ".join(ex)); P.append(f"{bpm} BPM" if bpm else "")
     P.append("professional studio production, polished mix and master, rich dynamics, wide stereo image, award-winning quality")
@@ -290,7 +320,7 @@ def caption_final(ids, pre, bpm, ex, inst, idioma, p, letra, nombres):
         fijo = []
         if not inst:
             t0 = tags_base(ids[0], str(ids[0]).lower()); rap = es_rap(ids); fijo.append(voz_caption(ids, p, rap))
-            acc = ACENTO_EN.get(p.get("acento") or ""); fijo.append(f"lead vocals sung in {IDIOMA_EN.get(idioma, idioma)}" + (f" with {acc}" if acc else ""))
+            acc = ACENTO_EN.get(p.get("acento") or ""); fijo.append(canta_en(idioma, acc))
         else: fijo.append("instrumental, no vocals")
         if bpm: fijo.append(f"{bpm} BPM")
         gen = tags_base(ids[0], str(ids[0]).lower()).split(",")[0].strip()
@@ -456,8 +486,11 @@ def trabajo_crear(j, p):
             plan_vg = None; dur_i = dur
             if vg:
                 upd(j, fase="voz", pc=7, msg="Gemini graba la voz con el acento elegido…")
-                plan_vg = gvoz().preparar(letra, p.get("voz_gemini") or "Puck", p.get("acento"), bpm or 92, os.path.join(tempfile.gettempdir(), "cb-vg-" + str(int(time.time()))), lambda m: upd(j, msg=m))
+                plan_vg = gvoz().preparar(letra, p.get("voz_gemini") or "Puck", p.get("acento"), bpm or 92, os.path.join(tempfile.gettempdir(), "cb-vg-" + str(int(time.time()))), lambda m: upd(j, msg=m), idioma=idioma)
                 bpm = plan_vg["bpm"]; dur_i = plan_vg["duracion"]
+            if not vg and not inst and not es_jingle:
+                _nd = dur_para_letra(letra, dur_i, es_rap(ids_est))
+                if _nd > dur_i: upd(j, msg=f"La letra necesita {_nd} s para cantarse entera: alargo la canción (antes {dur_i} s)."); dur_i = _nd
             base = 8 + i * (90 / n); ancho = 90 / n
             def hook(tid, meta, fase, pc, msg="", bib=None, base=base, ancho=ancho): upd(j, fase="generando", pc=int(min(97, base + ancho * (max(0, pc) / 100))), msg=(msg or "Generando…") + (f" · versión {i+1}/{n}" if n > 1 else ""))
             fm.progreso = hook
@@ -471,7 +504,7 @@ def trabajo_crear(j, p):
             if p.get("energia"): ex.append(p["energia"] + " energy")
             if es_jingle and not bpm: bpm = random.choice([100, 104, 108, 112, 118])
             JPRE = "advertising jingle, catchy memorable hook, polished professional studio production, bright clear lead vocal, tight arrangement, strong rhythmic groove, major key, radio-ready" if es_jingle else ""
-            pet = {"prompt": caption_final(ids_est, JPRE, bpm, ex, inst or vg, idioma, p, letra, _nom) + (". instrumental beat with a clear pocket and space for a rapper, no vocals, no sung voice" if vg else ""), "lyrics": ("[Instrumental]" if vg else letra_cantada(letra, p, idioma)), "vocal_language": idioma, "audio_duration": dur_i, "thinking": False, "audio_format": "wav", "batch_size": 1, "seed": random.randint(1, 2**31 - 1), "use_random_seed": False,
+            pet = {"prompt": (construir_caption(ids_est, JPRE, bpm, ex, True, idioma, p) + ". pure instrumental backing track with a clear pocket and space for a rapper, absolutely no vocals, no singing, no humming, no choir, no spoken words" if vg else caption_final(ids_est, JPRE, bpm, ex, inst, idioma, p, letra, _nom)), "lyrics": ("[Instrumental]" if vg else letra_cantada(letra, p, idioma)), "vocal_language": idioma, "audio_duration": dur_i, "thinking": False, "audio_format": "wav", "batch_size": 1, "seed": random.randint(1, 2**31 - 1), "use_random_seed": False,
                    "meta": {"titulo": titulo if n == 1 else f"{titulo} (v{i+1})", "estilo": re.sub(r"[^a-z0-9-]+", "-", estilo_id)[:30] or "libre", "formato": (p.get("formato") if es_jingle else "cancion"), "idioma": idioma, "marca": ""}}
             if _mkey: pet["key_scale"] = _mkey
             elif p.get("tono"): pet["key_scale"] = p["tono"]
