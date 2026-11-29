@@ -83,7 +83,7 @@ def svgs(S):
 
 
     if os.path.exists("scripts/pitch_data.py"):
-        import pitch_data, pitch_banner; pitch_banner.make(K, K.OUT, pitch_data.IMGS, pitch_data.PITCH, pitch_data.KICKER)
+        import pitch_data, pitch_banner; pitch_banner.make(K, K.OUT, pitch_data.IMGS, pitch_data.PITCH, pitch_data.KICKER, getattr(pitch_data, "THEME", "default"))
 def build(S, l):
     t = S["t"][l]; c = C[l]; U = S["ui"] + "/"; o = []; a = o.append
 

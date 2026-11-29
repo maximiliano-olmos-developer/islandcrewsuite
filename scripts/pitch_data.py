@@ -14,3 +14,4 @@ PITCH = {'de': (['Dein Betrieb braucht Musik, Speisekarte und Posts ohne teure A
         ['MÚSICA', 'MENU VIVO', 'PUBLICAÇÕES', 'MAC E WINDOWS']),
  'ru': (['Твоему бизнесу нужны музыка, меню и посты без оплаты агентства?', 'Нет времени на соцсети?', 'Island Crew Suite сделает это за тебя, на твоём компьютере.'], ['МУЗЫКА', 'ЖИВОЕ МЕНЮ', 'ПОСТЫ', 'MAC И WINDOWS']),
  'zh': (['你的店需要音乐、菜单和帖子，又不想花钱请代理公司？', '没时间经营社交媒体？', 'Island Crew Suite 在你的电脑上帮你搞定。'], ['音乐', '动态菜单', '帖子', 'MAC 和 WINDOWS'])}
+THEME = 'tropical'
