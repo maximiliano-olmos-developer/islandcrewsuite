@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="96" viewBox="0 0 1000 96"><defs>
+<linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#00D9FF"/><stop offset=".55" stop-color="#873DFF"/><stop offset="1" stop-color="#FFB52E"/></linearGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1B3F"/><stop offset="1" stop-color="#07132D"/></linearGradient>
+<pattern id="px" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#00D9FF" opacity=".18"/></pattern>
+<filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1000" height="96" rx="12" fill="url(#bg)"/><rect width="1000" height="96" rx="12" fill="url(#px)"/>
+<text x="28" y="62" font-family="'JetBrains Mono','SF Mono',Menlo,Consolas,monospace" font-size="44" font-weight="800" fill="url(#g)" filter="url(#glow)">07</text>
+<text x="112" y="46" font-family="'JetBrains Mono','SF Mono',Menlo,Consolas,monospace" font-size="24" font-weight="800" fill="#E8F1FF" letter-spacing="3">链接</text>
+<text x="112" y="72" font-family="'JetBrains Mono','SF Mono',Menlo,Consolas,monospace" font-size="14" fill="#00D9FF" opacity=".85">// 网站、验证与相关项目</text>
+<rect x="112" y="84" width="860" height="2" fill="url(#g)" opacity=".7"/>
+<rect x="112" y="82" width="40" height="6" rx="3" fill="#FFB52E" filter="url(#glow)"><animate attributeName="x" values="112;932;112" dur="6s" repeatCount="indefinite"/></rect>
+<circle cx="965" cy="30" r="5" fill="#2BFF88"><animate attributeName="opacity" values="1;.25;1" dur="1.6s" repeatCount="indefinite"/></circle>
+</svg>

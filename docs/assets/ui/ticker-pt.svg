@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="40" viewBox="0 0 1000 40"><defs>
+<linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#00D9FF"/><stop offset=".55" stop-color="#873DFF"/><stop offset="1" stop-color="#FFB52E"/></linearGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1B3F"/><stop offset="1" stop-color="#07132D"/></linearGradient>
+<pattern id="px" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#00D9FF" opacity=".18"/></pattern>
+<filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1000" height="40" rx="8" fill="url(#bg)" stroke="#00D9FF" stroke-opacity=".35"/>
+<clipPath id="c"><rect x="120" y="0" width="870" height="40"/></clipPath>
+<rect x="8" y="8" width="104" height="24" rx="5" fill="#FF6B47"/><text x="60" y="25" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',Menlo,Consolas,monospace" font-size="12" font-weight="800" fill="#07132D">LIVE</text>
+<g clip-path="url(#c)"><text y="26" font-family="'JetBrains Mono','SF Mono',Menlo,Consolas,monospace" font-size="14" fill="#E8F1FF">
+<tspan x="0">CARTA VIVA   ◆   PUBLICAÇÕES E CALENDÁRIO   ◆   ANÚNCIOS   ◆   CABRA BEATS   ◆   CENTRO DE INTELIGÊNCIA   ◆   LIGAÇÕES   ◆   CARTA VIVA   ◆   PUBLICAÇÕES E CALENDÁRIO   ◆   ANÚNCIOS   ◆   CABRA BEATS   ◆   CENTRO DE INTELIGÊNCIA   ◆   LIGAÇÕES   ◆   </tspan>
+<animate attributeName="x" from="130" to="-1900" dur="28s" repeatCount="indefinite"/></text></g></svg>

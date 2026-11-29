@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="44" viewBox="0 0 170 44"><defs>
+<linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#00D9FF"/><stop offset=".55" stop-color="#873DFF"/><stop offset="1" stop-color="#FFB52E"/></linearGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1B3F"/><stop offset="1" stop-color="#07132D"/></linearGradient>
+<pattern id="px" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="1" height="1" fill="#00D9FF" opacity=".18"/></pattern>
+<filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect x="1.5" y="1.5" width="167" height="41" rx="8" fill="url(#bg)" stroke="#00D9FF" stroke-width="2"/>
+<rect x="1.5" y="1.5" width="167" height="41" rx="8" fill="url(#px)"/>
+<rect x="8" y="35" width="154" height="2" fill="#00D9FF" opacity=".6"><animate attributeName="opacity" values=".2;.9;.2" dur="2.4s" repeatCount="indefinite"/></rect>
+<text x="85.0" y="27" text-anchor="middle" font-family="'JetBrains Mono','SF Mono',Menlo,Consolas,monospace" font-size="15" font-weight="700" fill="#E8F1FF" letter-spacing="2">WHAT IT IS</text></svg>
