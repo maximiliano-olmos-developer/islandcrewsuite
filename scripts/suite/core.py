@@ -143,6 +143,10 @@ def ventana(url, titulo="Island Crew", icono=""):
         except Exception: pass
     if SISTEMA == "mac":
         b = nativo()
+        if b and not icono:  # sin icono, el Dock enseñaba un cuadro vacío: se usa el logo de la suite
+            _ic = os.path.normpath(os.path.join(os.path.dirname(b), "..", "icono.icns"))
+            if os.path.isfile(_ic): icono = _ic
+            if titulo == "Island Crew": titulo = "Island Crew Suite"
         if b:
             try: subprocess.Popen([b, "--url", url, titulo, icono], start_new_session=True); return True
             except Exception: pass
