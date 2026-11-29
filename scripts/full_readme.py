@@ -82,6 +82,8 @@ def svgs(S):
             K.card(f"feature-{l}-{i+1}.svg", ic, ti, K.wrap(tx), [K.CY, K.VI, K.SU, K.CO, K.CY, K.VI][i])
 
 
+    if os.path.exists("scripts/pitch_data.py"):
+        import pitch_data, pitch_banner; pitch_banner.make(K, K.OUT, pitch_data.IMGS, pitch_data.PITCH, pitch_data.KICKER)
 def build(S, l):
     t = S["t"][l]; c = C[l]; U = S["ui"] + "/"; o = []; a = o.append
 
