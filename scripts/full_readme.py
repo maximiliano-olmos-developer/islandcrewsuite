@@ -97,7 +97,6 @@ def build(S, l):
         a(" ".join(f'<a href="{u}"><img src="{K.badge(t["links"][i], v, col, logo)}" alt="{t["links"][i]}"></a>' for i, (u, v, col, logo) in enumerate(S["badges"])) + "\n\n")
     a(f'<img src="{U}ticker-{l}.svg" alt="status" width="100%">\n<img src="{U}pulse.svg" alt="" width="100%">\n\n</div>\n')
     H(1, "a-what"); a(t["what"] + f'\n\n<img src="{U}stats-{l}.svg" alt="stats" width="100%">\n')
-    if S.get("anim"): a(f'\n<div align="center"><img src="{S["anim"]}" alt="{" ".join(S["title"])}" width="100%"></div>\n')
     H(2, "a-feat"); n = len(t["cards"])
     a("<table>\n" + "".join("<tr>" + "".join(f'<td width="50%"><img src="{U}feature-{l}-{j+1}.svg" width="100%"></td>' for j in (r, r + 1) if j < n) + "</tr>\n" for r in range(0, n, 2)) + "</table>\n")
     H(3, "a-how"); a(f'<img src="{U}pipeline-{l}.svg" alt="pipeline" width="100%">\n\n')
@@ -108,6 +107,7 @@ def build(S, l):
     m = t.get("mer") or []
     if m: a("```mermaid\nflowchart LR\n" + "\n".join(f'  N{i}["{x}"]' for i, x in enumerate(m)) + "\n  " + " --> ".join(f"N{i}" for i in range(len(m))) + "\n" +
       "\n".join(f"  style N{i} fill:#0B1B3F,color:#fff,stroke:{['#00D9FF', '#873DFF', '#FFB52E', '#FF6B47', '#2BFF88', '#00D9FF', '#873DFF'][i % 7]}" for i in range(len(m))) + "\n```\n")
+    if S.get("anim"): a(f'\n<div align="center"><img src="{S["anim"]}" alt="{" ".join(S["title"])}" width="100%"></div>\n')
     if S.get("gallery"):
         H(4, "a-gal"); g = S["gallery"]
         a("<table>\n" + "".join("<tr>" + "".join(f'<td width="50%"><img src="{g[j]}" alt="{t["gal"][j]}"><br><sub><b>{t["gal"][j]}</b></sub></td>' for j in (r, r + 1) if j < len(g)) + "</tr>\n" for r in range(0, len(g), 2)) + "</table>\n")

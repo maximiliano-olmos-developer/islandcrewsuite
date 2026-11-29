@@ -25,8 +25,6 @@
 
 <img src="docs/assets/ui/stats-en.svg" alt="stats" width="100%">
 
-<div align="center"><img src="docs/assets/video.webp" alt="ISLAND CREW SUITE" width="100%"></div>
-
 <a id="a-feat"></a>
 
 <img src="docs/assets/ui/section-en-2.svg" alt="FEATURES" width="100%">
@@ -62,6 +60,8 @@ flowchart LR
   style N4 fill:#0B1B3F,color:#fff,stroke:#2BFF88
   style N5 fill:#0B1B3F,color:#fff,stroke:#00D9FF
 ```
+
+<div align="center"><img src="docs/assets/video.webp" alt="ISLAND CREW SUITE" width="100%"></div>
 
 <a id="a-gal"></a>
 
