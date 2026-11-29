@@ -81,17 +81,33 @@ def modelo_ollama():
     OLLAMA = "http://127.0.0.1:11434"; m = tags()
     if not m:
         agente = os.path.expanduser("~/Library/LaunchAgents/es.islandcrew.puerta-ia.plist")
-        if os.path.isfile(agente):
+        if os.path.isfile(agente):  # Mac del propietario: la Puerta IA es el único Ollama
             print("Despertando la Puerta IA (Ollama compartido)…", flush=True)
             subprocess.call(["launchctl", "kickstart", f"gui/{os.getuid()}/es.islandcrew.puerta-ia"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        elif m is None:
-            cmd = comando_ollama()
-            if not cmd: sys.exit("Ollama no está instalado en este Mac. Instálalo (https://ollama.com/download) o usa --letra-archivo con tu propia letra.")
-            print("Arrancando Ollama…", flush=True); subprocess.Popen(cmd, shell=True)
-        for _ in range(36):
-            time.sleep(5); m = tags()
-            if m: break
-        if m is None: sys.exit("La Puerta IA (Ollama) no responde. ¿Está conectado el disco T5 EVO? Mira ~/IslandCrewAI/puerta-ia/puerta-ia.log")
+            for _ in range(36):
+                time.sleep(5); m = tags()
+                if m: break
+            if m is None: sys.exit("La Puerta IA (Ollama) no responde. ¿Está conectado el disco T5 EVO? Mira ~/IslandCrewAI/puerta-ia/puerta-ia.log")
+        else:  # equipos de clientes (Mac y Windows): se arranca Ollama con la carpeta de modelos que haya
+            md = dir_modelos()
+            exe = next((b for b in (shutil.which("ollama"), "/opt/homebrew/bin/ollama", "/usr/local/bin/ollama", "/Applications/Ollama.app/Contents/Resources/ollama") if b and os.path.isfile(b)), None)
+            if m is None:  # no hay ningún Ollama en marcha
+                if exe:
+                    print("Arrancando Ollama…", flush=True)
+                    subprocess.Popen([exe, "serve"], env={**os.environ, **({"OLLAMA_MODELS": md} if md else {})}, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                else:
+                    cmd = comando_ollama()
+                    if not cmd: sys.exit("Ollama no está instalado en este equipo. Instálalo (https://ollama.com/download) o usa --letra-archivo con tu propia letra.")
+                    print("Arrancando Ollama…", flush=True); subprocess.Popen(cmd, shell=True)
+            elif md and exe:  # hay un Ollama sin modelos y los modelos están en otro disco: uno aparte con esa carpeta
+                OLLAMA = "http://127.0.0.1:11435"
+                if tags() is None:
+                    print(f"Arrancando Ollama con tus modelos de {md}…", flush=True)
+                    subprocess.Popen([exe, "serve"], env={**os.environ, "OLLAMA_MODELS": md, "OLLAMA_HOST": "127.0.0.1:11435"}, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            for _ in range(36):
+                time.sleep(5); m = tags()
+                if m: break
+            if m is None: sys.exit("Ollama no arrancó. Ábrelo a mano (app Ollama) y vuelve a intentarlo.")
     if not m: sys.exit("Ollama funciona pero no encuentro modelos. Conecta el disco T5 EVO o usa --letra-archivo con tu propia letra.")
     # Solo modelos que escriben texto (los de «embed» no sirven para letras); se prefiere el de 7B
     texto = [x["name"] for x in m if "embed" not in x["name"].lower()]
