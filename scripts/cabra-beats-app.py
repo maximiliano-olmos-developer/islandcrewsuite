@@ -7,7 +7,25 @@ from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
 import urllib.request as ur
 
+# En un Mac Apple (M1-M4) el programa debe ir SIEMPRE en modo nativo (arm64): en modo Intel/Rosetta las librerías no cargan y todo va lentísimo
+import platform
+if platform.machine() == "x86_64" and not os.environ.get("CABRA_ARM64"):
+    try: _arm = subprocess.run(["sysctl", "-n", "hw.optional.arm64"], capture_output=True, text=True).stdout.strip() == "1"
+    except Exception: _arm = False
+    if _arm:
+        os.environ["CABRA_ARM64"] = "1"; os.execv("/usr/bin/arch", ["/usr/bin/arch", "-arm64", sys.executable, os.path.abspath(__file__)] + sys.argv[1:])
+# Si se abre con un Python sin Pillow (iconos del escritorio, la suite, el Dock…), se vuelve a lanzar solo con uno que sí lo tenga
+try:
+    from PIL import Image as _PILI  # noqa: F401  (carga de verdad la librería, no solo el nombre)
+except Exception:
+    if not os.environ.get("CABRA_REEXEC"):
+        for _c in (os.path.expanduser("~/IslandCrewAI/ACE-Step-1.5/.venv/bin/python3"), "/Library/Frameworks/Python.framework/Versions/Current/bin/python3", "/usr/local/bin/python3", "/opt/homebrew/bin/python3", "/usr/bin/python3"):
+            if os.path.realpath(_c) != os.path.realpath(sys.executable) and os.access(_c, os.X_OK) and subprocess.call([_c, "-c", "from PIL import Image"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) == 0:
+                os.environ["CABRA_REEXEC"] = "1"; os.execv(_c, [_c, os.path.abspath(__file__)] + sys.argv[1:])
+    sys.exit("Falta Pillow: ejecuta  python3 -m pip install --user Pillow")
+
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.normpath(os.path.join(AQUI, ".."))
+NECESITA_GB = float(os.environ.get("CABRA_NECESITA_GB", "10"))  # espacio interno libre para que el Mac use como memoria de apoyo mientras compone
 INFO = os.path.expanduser("~/IslandCrewAI/cabra-beats-app.json"); TOKEN = secrets.token_hex(16)
 def _cargar(nombre, fichero):
     spec = importlib.util.spec_from_file_location(nombre, os.path.join(AQUI, fichero)); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m
@@ -702,7 +720,7 @@ def estado():
     except Exception: libre = -1
     try: yest = yt().estado_permiso() if os.path.exists(os.path.expanduser("~/IslandCrewAI/youtube/client_secret.json")) else "sin_cliente"
     except BaseException: yest = "desconocido"
-    d = {"acestep": vivo(cl.ACE_URL), "ollama": vivo("http://127.0.0.1:11434/api/tags") or vivo("http://127.0.0.1:11435/api/tags"), "t5": t5_ok(), "salida": SALIDA, "libre_gb": round(libre, 1), "youtube": yest, "ffmpeg": bool(shutil.which("ffmpeg"))}
+    d = {"acestep": vivo(cl.ACE_URL), "ollama": vivo("http://127.0.0.1:11434/api/tags") or vivo("http://127.0.0.1:11435/api/tags"), "t5": t5_ok(), "salida": SALIDA, "libre_gb": round(libre, 1), "necesita_gb": NECESITA_GB, "youtube": yest, "ffmpeg": bool(shutil.which("ffmpeg"))}
     _EST.update(t=time.time(), d=d); return d
 def completar_registro(e):
     """Toda canción tiene su número único: si es antigua y no lo tiene, se le asigna aquí (una sola vez) y se guarda."""

@@ -254,7 +254,7 @@ def narrar_audiolibro(p, tid="audiolibro"):
             t += _dur(w); lista += [w] + ([sil] if lento else []); t += PAU if lento else 0; hechos += 1
             if hechos % 10 == 0: progreso(tid, meta, "generando", int(5 + 85 * hechos / max(total, 1)), f"Narrando capítulo {i + 1} de {len(caps)}")
         lista.append(sil); t += PAU
-        if libre_gb() < MIN_INTERNO_GB * 0.6: sys.exit("Disco interno casi lleno: paro para no bloquear el Mac.")
+        if libre_gb() < MIN_INTERNO_GB * 0.6: sys.exit(f"Paro para que el Mac no se bloquee: le quedan {libre_gb():.1f} GB libres. Mientras compone, el Mac usa el disco interno como memoria de apoyo y se ha llenado. Libera espacio en el disco interno y cierra Safari o Chrome mientras creas.")
     if t < 20 * 60 and not lento and not pod: print(f"(Aviso: dura {_ts(t)}, menos de 20 minutos)", flush=True)
     lst = os.path.join(tmp, "lista.txt"); open(lst, "w").write("".join(f"file '{x}'\n" for x in lista)); mp3 = base + ".mp3"
     r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-af", "loudnorm=I=-18:TP=-1.5:LRA=11,aresample=44100", "-ac", "1", "-codec:a", "libmp3lame", "-b:a", "96k", mp3])
@@ -283,7 +283,7 @@ def generar(p, n):
     tid = post("/release_task", p)["data"]["task_id"]; print(f"[{n}] enviada {tid}", flush=True); t_ini = time.time(); progreso(tid, meta, "generando", 5, "Enviada a ACE-Step")
     while True:
         time.sleep(10); progreso(tid, meta, "generando", int(min(90, 5 + 85 * (1 - 2.718281828 ** (-(time.time() - t_ini) / 240)))), "Generando (porcentaje estimado por tiempo)")
-        if libre_gb() < MIN_INTERNO_GB * 0.6: sys.exit("Disco interno casi lleno: paro para no bloquear el Mac.")
+        if libre_gb() < MIN_INTERNO_GB * 0.6: sys.exit(f"Paro para que el Mac no se bloquee: le quedan {libre_gb():.1f} GB libres. Mientras compone, el Mac usa el disco interno como memoria de apoyo y se ha llenado. Libera espacio en el disco interno y cierra Safari o Chrome mientras creas.")
         d = post("/query_result", {"task_id_list": [tid]})["data"][0]
         if d.get("status") == 1: break
         if d.get("status") == 2: print("FALLO", d); progreso(tid, meta, "fallo", 0, "ACE-Step devolvió un error"); return False
