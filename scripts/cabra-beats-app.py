@@ -290,6 +290,28 @@ def texto_modo(p):
     if not m: return None, None
     raiz = (p.get("tono") or "").split(" ")[0]
     return (f"{raiz + ' ' if raiz else ''}{m[0]}", (f"{raiz} {m[1]}" if raiz else None))
+_IDCHK = r'''
+import sys, json, subprocess, tempfile, os
+from faster_whisper import WhisperModel
+f, dur = sys.argv[1], float(sys.argv[2]); m = WhisperModel("small", device="cpu", compute_type="int8"); res = []
+for ini in [max(0, dur * k) for k in (0.03, 0.25, 0.5, 0.72, 0.88)]:
+    t = tempfile.mktemp(suffix=".wav"); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(ini), "-t", "18", "-i", f, "-ar", "16000", "-ac", "1", t])
+    try:
+        segs, info = m.transcribe(t, vad_filter=True); txt = " ".join(x.text for x in segs).strip()
+        if len(txt) > 12: res.append([info.language, round(info.language_probability, 2), txt[:80]])
+    finally: os.remove(t)
+print(json.dumps(res))
+'''
+def idioma_cantado(ruta, idioma):
+    """Escucha 5 trozos de la canción con un reconocedor de voz local y dice si se canta en otro idioma. (ok, detalle)"""
+    try:
+        d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", ruta], capture_output=True, text=True).stdout.strip() or 0)
+        r = subprocess.run(["/usr/bin/python3", "-W", "ignore", "-c", _IDCHK, ruta, str(d)], capture_output=True, text=True, timeout=400)
+        res = json.loads(r.stdout.strip().splitlines()[-1])
+        malos = [x for x in res if x[0] != idioma.split("-")[0] and x[1] >= 0.6]
+        return (not malos), malos
+    except Exception as e:
+        return True, []      # sin reconocedor no se bloquea la creación
 def canta_en(idioma, acc):
     L = IDIOMA_EN.get(idioma, idioma)
     return (f"lead vocals sung entirely in {L} from start to finish, every line in {L} with native {L} pronunciation, no other language, no English ad-libs" if idioma != "en" else "lead vocals sung entirely in English with native pronunciation") + (f", {acc}" if acc else "")
@@ -515,6 +537,17 @@ def trabajo_crear(j, p):
             except SystemExit as e: raise RuntimeError(msg_error(e))
             if not ok: raise RuntimeError("El motor de música devolvió un error. Mira ~/IslandCrewAI/acestep.log")
             ruta = fm.ULTIMA_RUTA
+            if not vg and not inst and idioma in IDIOMA_EN:
+                for _rep in range(2):   # si el motor mezcla otro idioma, se repite con otra semilla
+                    upd(j, msg="Compruebo que toda la canción se canta en " + IDIOMA_EN.get(idioma, idioma).lower() + "…")
+                    bien, malos = idioma_cantado(ruta, idioma)
+                    if bien: break
+                    upd(j, msg=f"He oído partes en otro idioma ({', '.join(m[0] for m in malos)}); la vuelvo a crear para que sea toda en el idioma elegido ({_rep + 2}/3)…")
+                    try: os.remove(ruta)
+                    except OSError: pass
+                    pet["seed"] = random.randint(1, 2**31 - 1)
+                    if not fm.generar(pet, f"{i+1}/{n}"): raise RuntimeError("El motor de música devolvió un error. Mira ~/IslandCrewAI/acestep.log")
+                    ruta = fm.ULTIMA_RUTA
             if vg and plan_vg:
                 upd(j, fase="voz", pc=94, msg="Mezclando la voz de Gemini con la base (ajustando cada estrofa al ritmo)…")
                 base_i = ruta[:-4] + "-base.wav"; shutil.move(ruta, base_i); r_m = gvoz().mezclar(plan_vg, base_i, ruta, VOZ_PY)
