@@ -25,6 +25,8 @@
 
 <img src="docs/assets/ui/stats-de.svg" alt="stats" width="100%">
 
+<div align="center"><img src="docs/assets/video.webp" alt="ISLAND CREW SUITE" width="100%"></div>
+
 <a id="a-feat"></a>
 
 <img src="docs/assets/ui/section-de-2.svg" alt="FUNKTIONEN" width="100%">
