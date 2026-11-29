@@ -11,7 +11,7 @@
 
 <h3>A suite de secretária da Island Crew Marketing: quatro programas independentes e um painel monitor, cada um com a sua janela em Mac e Windows.</h3>
 
-<a href="https://islandcrew.es"><img src="https://img.shields.io/badge/Site-islandcrew.es-FFC531?style=for-the-badge&labelColor=07132D" alt="Site"></a> <a href="https://github.com/MAXIMILIANOGROSS/island-crew-downloads"><img src="https://img.shields.io/badge/Transfer%C3%AAncias-downloads-2BFF88?style=for-the-badge&labelColor=07132D&logo=github&logoColor=white" alt="Transferências"></a> <a href="mailto:hola@islandcrew.es"><img src="https://img.shields.io/badge/Contacto-hola%40islandcrew.es-0EA5E9?style=for-the-badge&labelColor=07132D" alt="Contacto"></a>
+<a href="https://islandcrew.es"><img src="https://img.shields.io/badge/Site-islandcrew.es-FFC531?style=for-the-badge&labelColor=07132D" alt="Site"></a> <a href="https://github.com/maximiliano-olmos-developer/island-crew-downloads"><img src="https://img.shields.io/badge/Transfer%C3%AAncias-downloads-2BFF88?style=for-the-badge&labelColor=07132D&logo=github&logoColor=white" alt="Transferências"></a> <a href="mailto:hola@islandcrew.es"><img src="https://img.shields.io/badge/Contacto-hola%40islandcrew.es-0EA5E9?style=for-the-badge&labelColor=07132D" alt="Contacto"></a>
 
 <img src="docs/assets/ui/ticker-pt.svg" alt="status" width="100%">
 <img src="docs/assets/ui/pulse.svg" alt="" width="100%">
@@ -127,7 +127,7 @@ flowchart LR
 ## 🔗 Links
 
 - [Site](https://islandcrew.es)
-- [Transferências](https://github.com/MAXIMILIANOGROSS/island-crew-downloads)
+- [Transferências](https://github.com/maximiliano-olmos-developer/island-crew-downloads)
 - [Contacto](mailto:hola@islandcrew.es)
 
 <a id="a-lic"></a>

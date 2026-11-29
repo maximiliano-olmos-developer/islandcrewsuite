@@ -11,7 +11,7 @@
 
 <h3>Island Crew Marketing 桌面套件：四个独立程序加一个监控面板，在 Mac 和 Windows 上各有独立窗口。</h3>
 
-<a href="https://islandcrew.es"><img src="https://img.shields.io/badge/%E5%AE%98%E7%BD%91-islandcrew.es-FFC531?style=for-the-badge&labelColor=07132D" alt="官网"></a> <a href="https://github.com/MAXIMILIANOGROSS/island-crew-downloads"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-downloads-2BFF88?style=for-the-badge&labelColor=07132D&logo=github&logoColor=white" alt="下载"></a> <a href="mailto:hola@islandcrew.es"><img src="https://img.shields.io/badge/%E8%81%94%E7%B3%BB-hola%40islandcrew.es-0EA5E9?style=for-the-badge&labelColor=07132D" alt="联系"></a>
+<a href="https://islandcrew.es"><img src="https://img.shields.io/badge/%E5%AE%98%E7%BD%91-islandcrew.es-FFC531?style=for-the-badge&labelColor=07132D" alt="官网"></a> <a href="https://github.com/maximiliano-olmos-developer/island-crew-downloads"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-downloads-2BFF88?style=for-the-badge&labelColor=07132D&logo=github&logoColor=white" alt="下载"></a> <a href="mailto:hola@islandcrew.es"><img src="https://img.shields.io/badge/%E8%81%94%E7%B3%BB-hola%40islandcrew.es-0EA5E9?style=for-the-badge&labelColor=07132D" alt="联系"></a>
 
 <img src="docs/assets/ui/ticker-zh.svg" alt="status" width="100%">
 <img src="docs/assets/ui/pulse.svg" alt="" width="100%">
@@ -127,7 +127,7 @@ flowchart LR
 ## 🔗 链接
 
 - [官网](https://islandcrew.es)
-- [下载](https://github.com/MAXIMILIANOGROSS/island-crew-downloads)
+- [下载](https://github.com/maximiliano-olmos-developer/island-crew-downloads)
 - [联系](mailto:hola@islandcrew.es)
 
 <a id="a-lic"></a>

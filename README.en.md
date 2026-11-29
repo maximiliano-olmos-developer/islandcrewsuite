@@ -11,7 +11,7 @@
 
 <h3>The Island Crew Marketing desktop suite: four independent programs and a monitor panel, each with its own window on Mac and Windows.</h3>
 
-<a href="https://islandcrew.es"><img src="https://img.shields.io/badge/Website-islandcrew.es-FFC531?style=for-the-badge&labelColor=07132D" alt="Website"></a> <a href="https://github.com/MAXIMILIANOGROSS/island-crew-downloads"><img src="https://img.shields.io/badge/Downloads-downloads-2BFF88?style=for-the-badge&labelColor=07132D&logo=github&logoColor=white" alt="Downloads"></a> <a href="mailto:hola@islandcrew.es"><img src="https://img.shields.io/badge/Contact-hola%40islandcrew.es-0EA5E9?style=for-the-badge&labelColor=07132D" alt="Contact"></a>
+<a href="https://islandcrew.es"><img src="https://img.shields.io/badge/Website-islandcrew.es-FFC531?style=for-the-badge&labelColor=07132D" alt="Website"></a> <a href="https://github.com/maximiliano-olmos-developer/island-crew-downloads"><img src="https://img.shields.io/badge/Downloads-downloads-2BFF88?style=for-the-badge&labelColor=07132D&logo=github&logoColor=white" alt="Downloads"></a> <a href="mailto:hola@islandcrew.es"><img src="https://img.shields.io/badge/Contact-hola%40islandcrew.es-0EA5E9?style=for-the-badge&labelColor=07132D" alt="Contact"></a>
 
 <img src="docs/assets/ui/ticker-en.svg" alt="status" width="100%">
 <img src="docs/assets/ui/pulse.svg" alt="" width="100%">
@@ -127,7 +127,7 @@ flowchart LR
 ## 🔗 Links
 
 - [Website](https://islandcrew.es)
-- [Downloads](https://github.com/MAXIMILIANOGROSS/island-crew-downloads)
+- [Downloads](https://github.com/maximiliano-olmos-developer/island-crew-downloads)
 - [Contact](mailto:hola@islandcrew.es)
 
 <a id="a-lic"></a>

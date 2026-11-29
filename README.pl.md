@@ -11,7 +11,7 @@
 
 <h3>Pakiet desktopowy Island Crew Marketing: cztery niezależne programy i panel monitorujący, każdy z własnym oknem na Macu i Windowsie.</h3>
 
-<a href="https://islandcrew.es"><img src="https://img.shields.io/badge/Strona-islandcrew.es-FFC531?style=for-the-badge&labelColor=07132D" alt="Strona"></a> <a href="https://github.com/MAXIMILIANOGROSS/island-crew-downloads"><img src="https://img.shields.io/badge/Pobieranie-downloads-2BFF88?style=for-the-badge&labelColor=07132D&logo=github&logoColor=white" alt="Pobieranie"></a> <a href="mailto:hola@islandcrew.es"><img src="https://img.shields.io/badge/Kontakt-hola%40islandcrew.es-0EA5E9?style=for-the-badge&labelColor=07132D" alt="Kontakt"></a>
+<a href="https://islandcrew.es"><img src="https://img.shields.io/badge/Strona-islandcrew.es-FFC531?style=for-the-badge&labelColor=07132D" alt="Strona"></a> <a href="https://github.com/maximiliano-olmos-developer/island-crew-downloads"><img src="https://img.shields.io/badge/Pobieranie-downloads-2BFF88?style=for-the-badge&labelColor=07132D&logo=github&logoColor=white" alt="Pobieranie"></a> <a href="mailto:hola@islandcrew.es"><img src="https://img.shields.io/badge/Kontakt-hola%40islandcrew.es-0EA5E9?style=for-the-badge&labelColor=07132D" alt="Kontakt"></a>
 
 <img src="docs/assets/ui/ticker-pl.svg" alt="status" width="100%">
 <img src="docs/assets/ui/pulse.svg" alt="" width="100%">
@@ -127,7 +127,7 @@ flowchart LR
 ## 🔗 Linki
 
 - [Strona](https://islandcrew.es)
-- [Pobieranie](https://github.com/MAXIMILIANOGROSS/island-crew-downloads)
+- [Pobieranie](https://github.com/maximiliano-olmos-developer/island-crew-downloads)
 - [Kontakt](mailto:hola@islandcrew.es)
 
 <a id="a-lic"></a>

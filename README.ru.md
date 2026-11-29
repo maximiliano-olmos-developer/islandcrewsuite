@@ -11,7 +11,7 @@
 
 <h3>Настольный пакет Island Crew Marketing: четыре независимые программы и панель мониторинга, у каждой своё окно на Mac и Windows.</h3>
 
-<a href="https://islandcrew.es"><img src="https://img.shields.io/badge/%D0%A1%D0%B0%D0%B9%D1%82-islandcrew.es-FFC531?style=for-the-badge&labelColor=07132D" alt="Сайт"></a> <a href="https://github.com/MAXIMILIANOGROSS/island-crew-downloads"><img src="https://img.shields.io/badge/%D0%97%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B8-downloads-2BFF88?style=for-the-badge&labelColor=07132D&logo=github&logoColor=white" alt="Загрузки"></a> <a href="mailto:hola@islandcrew.es"><img src="https://img.shields.io/badge/%D0%9A%D0%BE%D0%BD%D1%82%D0%B0%D0%BA%D1%82-hola%40islandcrew.es-0EA5E9?style=for-the-badge&labelColor=07132D" alt="Контакт"></a>
+<a href="https://islandcrew.es"><img src="https://img.shields.io/badge/%D0%A1%D0%B0%D0%B9%D1%82-islandcrew.es-FFC531?style=for-the-badge&labelColor=07132D" alt="Сайт"></a> <a href="https://github.com/maximiliano-olmos-developer/island-crew-downloads"><img src="https://img.shields.io/badge/%D0%97%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B8-downloads-2BFF88?style=for-the-badge&labelColor=07132D&logo=github&logoColor=white" alt="Загрузки"></a> <a href="mailto:hola@islandcrew.es"><img src="https://img.shields.io/badge/%D0%9A%D0%BE%D0%BD%D1%82%D0%B0%D0%BA%D1%82-hola%40islandcrew.es-0EA5E9?style=for-the-badge&labelColor=07132D" alt="Контакт"></a>
 
 <img src="docs/assets/ui/ticker-ru.svg" alt="status" width="100%">
 <img src="docs/assets/ui/pulse.svg" alt="" width="100%">
@@ -127,7 +127,7 @@ flowchart LR
 ## 🔗 Ссылки
 
 - [Сайт](https://islandcrew.es)
-- [Загрузки](https://github.com/MAXIMILIANOGROSS/island-crew-downloads)
+- [Загрузки](https://github.com/maximiliano-olmos-developer/island-crew-downloads)
 - [Контакт](mailto:hola@islandcrew.es)
 
 <a id="a-lic"></a>

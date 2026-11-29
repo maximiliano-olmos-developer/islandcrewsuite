@@ -1,5 +1,5 @@
 A = "docs/assets/"
-B = [("https://islandcrew.es", "islandcrew.es", "FFC531", None), ("https://github.com/MAXIMILIANOGROSS/island-crew-downloads", "downloads", "2BFF88", "github"), ("mailto:hola@islandcrew.es", "hola@islandcrew.es", "0EA5E9", None)]
+B = [("https://islandcrew.es", "islandcrew.es", "FFC531", None), ("https://github.com/maximiliano-olmos-developer/island-crew-downloads", "downloads", "2BFF88", "github"), ("mailto:hola@islandcrew.es", "hola@islandcrew.es", "0EA5E9", None)]
 L = {"en": ["Website", "Downloads", "Contact"], "es": ["Web", "Descargas", "Contacto"], "de": ["Website", "Downloads", "Kontakt"], "pt": ["Site", "Transferências", "Contacto"], "zh": ["官网", "下载", "联系"], "pl": ["Strona", "Pobieranie", "Kontakt"], "ru": ["Сайт", "Загрузки", "Контакт"]}
 SPEC = dict(main="es", ui="docs/assets/ui", title=["ISLAND CREW", "SUITE"], private=False, org="Island Crew Marketing", eq=True,
  imgs=[A+"suite-cabra.jpg", A+"suite-cabra-beats.jpg", A+"suite-carta-viva.jpg", A+"suite-publicaciones.jpg"],
