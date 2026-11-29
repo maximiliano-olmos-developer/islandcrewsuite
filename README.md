@@ -63,6 +63,19 @@ flowchart LR
 
 <div align="center"><img src="docs/assets/video.webp" alt="ISLAND CREW SUITE" width="100%"></div>
 
+<!-- crew:inicio -->
+
+## 🐐 La Crew
+
+<p align="center"><i>Las cabras de Island Crew, en la barra</i></p>
+
+<table>
+<tr><td width="33%" align="center"><img src="docs/assets/crew/cabra-curriculums.jpg" alt="Revisando currículums" width="100%"><br><sub><b>Revisando currículums</b></sub></td><td width="33%" align="center"><img src="docs/assets/crew/cabra-presenta.jpg" alt="Te presenta Island Crew" width="100%"><br><sub><b>Te presenta Island Crew</b></sub></td><td width="33%" align="center"><img src="docs/assets/crew/cabra-encargada.jpg" alt="La encargada del local" width="100%"><br><sub><b>La encargada del local</b></sub></td></tr>
+</table>
+
+<!-- crew:fin -->
+
+
 <a id="a-gal"></a>
 
 <img src="docs/assets/ui/section-es-4.svg" alt="GALERÍA" width="100%">

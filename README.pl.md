@@ -63,6 +63,19 @@ flowchart LR
 
 <div align="center"><img src="docs/assets/video.webp" alt="ISLAND CREW SUITE" width="100%"></div>
 
+<!-- crew:inicio -->
+
+## 🐐 Ekipa
+
+<p align="center"><i>Kozy Island Crew za barem</i></p>
+
+<table>
+<tr><td width="33%" align="center"><img src="docs/assets/crew/cabra-curriculums.jpg" alt="Przeglądanie CV" width="100%"><br><sub><b>Przeglądanie CV</b></sub></td><td width="33%" align="center"><img src="docs/assets/crew/cabra-presenta.jpg" alt="Island Crew się przedstawia" width="100%"><br><sub><b>Island Crew się przedstawia</b></sub></td><td width="33%" align="center"><img src="docs/assets/crew/cabra-encargada.jpg" alt="Kierowniczka lokalu" width="100%"><br><sub><b>Kierowniczka lokalu</b></sub></td></tr>
+</table>
+
+<!-- crew:fin -->
+
+
 <a id="a-gal"></a>
 
 <img src="docs/assets/ui/section-pl-4.svg" alt="GALERIA" width="100%">

@@ -63,6 +63,19 @@ flowchart LR
 
 <div align="center"><img src="docs/assets/video.webp" alt="ISLAND CREW SUITE" width="100%"></div>
 
+<!-- crew:inicio -->
+
+## 🐐 团队
+
+<p align="center"><i>Island Crew 的山羊们，在吧台后</i></p>
+
+<table>
+<tr><td width="33%" align="center"><img src="docs/assets/crew/cabra-curriculums.jpg" alt="审阅简历" width="100%"><br><sub><b>审阅简历</b></sub></td><td width="33%" align="center"><img src="docs/assets/crew/cabra-presenta.jpg" alt="Island Crew 向你介绍" width="100%"><br><sub><b>Island Crew 向你介绍</b></sub></td><td width="33%" align="center"><img src="docs/assets/crew/cabra-encargada.jpg" alt="店铺经理" width="100%"><br><sub><b>店铺经理</b></sub></td></tr>
+</table>
+
+<!-- crew:fin -->
+
+
 <a id="a-gal"></a>
 
 <img src="docs/assets/ui/section-zh-4.svg" alt="图库" width="100%">

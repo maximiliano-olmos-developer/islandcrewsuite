@@ -63,6 +63,19 @@ flowchart LR
 
 <div align="center"><img src="docs/assets/video.webp" alt="ISLAND CREW SUITE" width="100%"></div>
 
+<!-- crew:inicio -->
+
+## 🐐 Команда
+
+<p align="center"><i>Козы Island Crew за барной стойкой</i></p>
+
+<table>
+<tr><td width="33%" align="center"><img src="docs/assets/crew/cabra-curriculums.jpg" alt="Просмотр резюме" width="100%"><br><sub><b>Просмотр резюме</b></sub></td><td width="33%" align="center"><img src="docs/assets/crew/cabra-presenta.jpg" alt="Island Crew представляется" width="100%"><br><sub><b>Island Crew представляется</b></sub></td><td width="33%" align="center"><img src="docs/assets/crew/cabra-encargada.jpg" alt="Управляющая заведением" width="100%"><br><sub><b>Управляющая заведением</b></sub></td></tr>
+</table>
+
+<!-- crew:fin -->
+
+
 <a id="a-gal"></a>
 
 <img src="docs/assets/ui/section-ru-4.svg" alt="ГАЛЕРЕЯ" width="100%">
